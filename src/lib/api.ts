@@ -1,6 +1,11 @@
 const BASE_URL = 'https://www.googleapis.com/youtube/v3';
 const API_KEY = import.meta.env.VITE_YOUTUBE_API_KEY;
 
+export type ApiError = Error & {
+  status?: number
+  data?: any
+  isNetworkError?: boolean
+}
 /**
  * APIを叩く共通関数(エラーはすべて呼び出し元へ throw する)
  */
@@ -29,8 +34,24 @@ export async function requestApi(
   if (['POST', 'PUT', 'PATCH'].includes(method.toUpperCase()) && params) {
     options.body = JSON.stringify(params);
   }
+  let response: Response;
 
-  const response = await fetch(url, options);
+  try {
+    response = await fetch(url, options);
+  } catch (e) {
+    console.log(e, 'ネットワークエラー');
+    // ネットワークレベルの失敗。HTTP エラーと形を揃えて throw する
+    const error = new Error('Network Error: リクエストを送信できませんでした') as Error & {
+      status?: number;
+      data?: any;
+      isNetworkError?: boolean;
+    };
+    error.status = 0;              // HTTP ステータスは存在しないので 0
+    error.data = null;
+    error.isNetworkError = true;   // 呼び出し元で判定しやすいようにフラグを付与
+    throw error;
+  }
+
   // ① エラー時に status と data を持てるように型を広げる
   if (!response.ok) {
     const bodyText = await response.text();

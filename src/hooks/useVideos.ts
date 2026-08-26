@@ -29,5 +29,6 @@ export function useVideos(keyword: string, enabled: boolean) {
     queryKey: ['videos', keyword],
     queryFn: () => fetchVideos(keyword),
     enabled,
+    networkMode: 'always',   // ← 追加。オフラインでも queryFn を実行する
   })
 }

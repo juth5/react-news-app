@@ -1,8 +1,10 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Category from './items/modules/Category'
 import Tab from './items/modules/Tab'
 import { useVideos } from './hooks/useVideos'
 import { useNews } from './hooks/useNews'
+import { type ApiError } from './lib/api'  // ← api.ts の実際のパスに合わせる
+
 
 let tabs = [
   { id: "Youtube", color: "bg-red-500" },
@@ -35,7 +37,11 @@ function App() {
 
   // currentTabがYoutubeのときだけ有効化(enabled)される、Youtube用のクエリ
   const { data: videos = [], isLoading: isVideosLoading, isError: isVideosError, error: videosError } = useVideos(keyword, currentTab === "Youtube")
-
+  useEffect(() => {
+    if (isVideosError && (videosError as ApiError)?.isNetworkError) {
+      alert('オフラインです。接続を確認してください。')
+    }
+  }, [isVideosError, videosError])
   // currentTabがNewsのときだけ有効化(enabled)される、News用のクエリ
   const { data: newsList = [], isLoading: isNewsLoading, isError: isNewsError, error: newsError } = useNews(newsKeyword, currentTab === "News")
 
