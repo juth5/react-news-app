@@ -47,24 +47,23 @@ function Home() {
 
 
   return (
-    <div className='py-[20px]'>
-      <div className="max-w-5xl mx-auto">
-        {/* タブ */}
-        <Tab
-          tabs={tabs}
-          currentTabId={currentTab}
-          onSelect={(tab) => setCurrentTab(tab.id)}
-        />
+    <>
+      {/* タブ */}
+      <Tab
+        tabs={tabs}
+        currentTabId={currentTab}
+        onSelect={(tab) => setCurrentTab(tab.id)}
+      />
 
-        {/* カテゴリー */}
-        <Category
-          categories={categories}
-          currentCategoryId={currentCategory}
-          onSelect={(category) => setCurrentCategory(category.id)}
-        />
+      {/* カテゴリー */}
+      <Category
+        categories={categories}
+        currentCategoryId={currentCategory}
+        onSelect={(category) => setCurrentCategory(category.id)}
+      />
 
-        {/* カレンとタブがYoutubeの場合 */}
-        {currentTab === "Youtube" ? (
+      {/* カレンとタブがYoutubeの場合 */}
+      {currentTab === "Youtube" ? (
           // ───── Youtubeタブ ─────
           isVideosLoading ? (
             <p className='text-white text-center'>読み込み中...</p>
@@ -114,8 +113,7 @@ function Home() {
                 </div>
               )
         )}
-      </div>
-    </div>
+    </>
   )
 }
 
